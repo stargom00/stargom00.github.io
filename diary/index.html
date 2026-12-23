@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Seulki's Diary</title>
+<title>Two Lines a Day</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="일기장">
+<meta name="apple-mobile-web-app-title" content="Two Lines">
 <meta name="theme-color" content="#FDFCFA">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&display=swap">
@@ -153,7 +156,7 @@ dialog .row2{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
 <body>
 <div class="page" id="page">
   <header class="masthead">
-    <h1 id="bookTitle">오늘의 영어 일기</h1>
+    <h1 id="bookTitle">Two Lines a Day</h1>
     <p>쓰다가 잠깐 멈추면 틀린 데에 밑줄이 생겨요. 밑줄을 누르면 고쳐집니다.</p>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" data-book="daily" aria-selected="true">일상</button>
@@ -249,7 +252,6 @@ const SCOPE = "https://www.googleapis.com/auth/drive.file";   // 이 앱이 만�
 const ROOT_NAME = "Seulki Diary";
 const BOOK_FOLDER = {daily:"일상", stock:"주식일기"};
 const BOOK_NAME = {daily:"일상", stock:"주식일기"};
-const BOOK_TITLE = {daily:"오늘의 영어 일기", stock:"오늘의 주식일기"};
 const CHECK_MODEL = "claude-haiku-5-5", FALLBACK_MODEL = "claude-sonnet-5-5";
 
 const $ = id => document.getElementById(id);
@@ -894,8 +896,7 @@ async function loadBook(b){
   await flushSave();
   book = b; lsSet("diary-book", b);
   document.querySelectorAll(".tabs button").forEach(t => t.setAttribute("aria-selected", t.dataset.book === b));
-  $("bookTitle").textContent = BOOK_TITLE[b];
-  document.title = "Seulki's Diary · " + BOOK_NAME[b];
+  document.title = "Two Lines a Day · " + BOOK_NAME[b];
   entries = entriesOf(b);
   openDay(todayKey());
   if (hasToken()) syncAll();
